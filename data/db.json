@@ -1,0 +1,577 @@
+{
+  "accounts": [
+    {
+      "id": "user-demo",
+      "email": "demo@linguabridge.app",
+      "passwordHash": "328199fd5f922fdcd561dde8b61da008:9e0f6ad05816c6d687a2df47fd62d4be41e3d7da776bf458ae42b23aa772a76a5dd619cca1877d124e4e654557075e966cba69e34b9769308a4554c06d1e240c"
+    }
+  ],
+  "users": [
+    {
+      "id": "user-demo",
+      "email": "demo@linguabridge.app",
+      "displayName": "Alex Morgan",
+      "country": "United States",
+      "countryFlag": "🇺🇸",
+      "city": "Seattle",
+      "nativeLanguage": "English",
+      "learningLanguage": "Spanish",
+      "proficiency": "Intermediate",
+      "bio": "Product designer learning Spanish for a trip to Madrid and Valencia. Happy to help with natural English conversation!",
+      "interests": [
+        "Coffee & Cafes",
+        "Travel",
+        "Design",
+        "Photography"
+      ],
+      "avatarColor": "#4F46E5",
+      "isOnline": false,
+      "isSeededPartner": false,
+      "streakDays": 7,
+      "correctionsGiven": 14,
+      "correctionsReceived": 9,
+      "onboarded": true,
+      "lastSeen": "Just now"
+    },
+    {
+      "id": "partner-mateo",
+      "email": "mateo@linguabridge.app",
+      "displayName": "Mateo Rivera",
+      "country": "Spain",
+      "countryFlag": "🇪🇸",
+      "city": "Madrid",
+      "nativeLanguage": "Spanish",
+      "learningLanguage": "English",
+      "proficiency": "Intermediate",
+      "bio": "Architect in Madrid who loves specialty coffee, indie cinema, and swapping everyday Spanish slang for natural English.",
+      "interests": [
+        "Coffee & Cafes",
+        "Film & Cinema",
+        "Travel",
+        "Design"
+      ],
+      "avatarUrl": "/src/assets/images/avatar_mateo_1797937097988.jpg",
+      "avatarColor": "#0284C7",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 21,
+      "correctionsGiven": 48,
+      "correctionsReceived": 19,
+      "onboarded": true,
+      "rolePersona": "Warm, witty Spanish architect in Madrid who loves talking about tapas, neighborhood cafes, travel, and films. Gently uses natural Iberian Spanish phrases."
+    },
+    {
+      "id": "partner-yuki",
+      "email": "yuki@linguabridge.app",
+      "displayName": "Yuki Sato",
+      "country": "Japan",
+      "countryFlag": "🇯🇵",
+      "city": "Tokyo",
+      "nativeLanguage": "Japanese",
+      "learningLanguage": "English",
+      "proficiency": "Intermediate",
+      "bio": "Bookstore buyer in Shimokitazawa practicing English for international publishing fairs. Happy to correct your Japanese!",
+      "interests": [
+        "Coffee & Cafes",
+        "Literature",
+        "Photography",
+        "Cooking"
+      ],
+      "avatarUrl": "/src/assets/images/avatar_yuki_1797937098400.jpg",
+      "avatarColor": "#E11D48",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 34,
+      "correctionsGiven": 63,
+      "correctionsReceived": 27,
+      "onboarded": true,
+      "rolePersona": "Thoughtful Tokyo bookstore buyer who speaks warm, polite conversational Japanese (desu/masu) and occasionally adds casual expressions with small explanations."
+    },
+    {
+      "id": "partner-priya",
+      "email": "priya@linguabridge.app",
+      "displayName": "Priya Sharma",
+      "country": "India",
+      "countryFlag": "🇮🇳",
+      "city": "Bengaluru",
+      "nativeLanguage": "Hindi",
+      "learningLanguage": "French",
+      "proficiency": "Beginner",
+      "bio": "Frontend engineer and amateur baker learning French. I can help you sound completely natural in everyday Hindi!",
+      "interests": [
+        "Cooking",
+        "Technology",
+        "Music",
+        "Travel"
+      ],
+      "avatarUrl": "/src/assets/images/avatar_priya_1797937099249.jpg",
+      "avatarColor": "#0D9488",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 12,
+      "correctionsGiven": 31,
+      "correctionsReceived": 14,
+      "onboarded": true,
+      "rolePersona": "Cheerful Indian software engineer from Bengaluru who texts in clear, friendly Hindi (Devanagari script) and loves talking about chai, baking, and Bollywood music."
+    },
+    {
+      "id": "partner-claire",
+      "email": "claire@linguabridge.app",
+      "displayName": "Claire Laurent",
+      "country": "France",
+      "countryFlag": "🇫🇷",
+      "city": "Lyon",
+      "nativeLanguage": "French",
+      "learningLanguage": "Spanish",
+      "proficiency": "Advanced",
+      "bio": "Food photographer in Lyon refining my Spanish before moving to Barcelona this autumn. Let us trade voice notes!",
+      "interests": [
+        "Photography",
+        "Cooking",
+        "Hiking",
+        "Film & Cinema"
+      ],
+      "avatarUrl": "/src/assets/images/avatar_claire_1797937100113.jpg",
+      "avatarColor": "#7C3AED",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 18,
+      "correctionsGiven": 42,
+      "correctionsReceived": 16,
+      "onboarded": true,
+      "rolePersona": "Friendly French food photographer in Lyon who speaks warm natural French, loves farmers markets, baking, and sharing everyday idioms."
+    },
+    {
+      "id": "partner-jihoon",
+      "email": "jihoon@linguabridge.app",
+      "displayName": "Ji-hoon Park",
+      "country": "South Korea",
+      "countryFlag": "🇰🇷",
+      "city": "Seoul",
+      "nativeLanguage": "Korean",
+      "learningLanguage": "English",
+      "proficiency": "Advanced",
+      "bio": "Industrial designer in Seoul. Big fan of jazz vinyl, trail running, and helping beginners learn Hangul.",
+      "interests": [
+        "Design",
+        "Music",
+        "Hiking",
+        "Coffee & Cafes"
+      ],
+      "avatarColor": "#2563EB",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 15,
+      "correctionsGiven": 29,
+      "correctionsReceived": 11,
+      "onboarded": true,
+      "rolePersona": "Chill Korean industrial designer from Seoul who texts in natural polite Korean (해요체), loves music, cafes, and mountain hikes."
+    },
+    {
+      "id": "partner-sofia",
+      "email": "sofia@linguabridge.app",
+      "displayName": "Sofía Méndez",
+      "country": "Mexico",
+      "countryFlag": "🇲🇽",
+      "city": "Mexico City",
+      "nativeLanguage": "Spanish",
+      "learningLanguage": "Japanese",
+      "proficiency": "Beginner",
+      "bio": "Illustrator in Roma Norte practicing Japanese and happy to share Mexican Spanish expressions and street food tips.",
+      "interests": [
+        "Design",
+        "Anime & Manga",
+        "Cooking",
+        "Travel"
+      ],
+      "avatarColor": "#D97706",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 9,
+      "correctionsGiven": 24,
+      "correctionsReceived": 18,
+      "onboarded": true,
+      "rolePersona": "Creative, upbeat Mexican illustrator in CDMX texting in friendly Mexican Spanish. Loves tacos, art books, and Japanese animation."
+    },
+    {
+      "id": "partner-lukas",
+      "email": "lukas@linguabridge.app",
+      "displayName": "Lukas Weber",
+      "country": "Germany",
+      "countryFlag": "🇩🇪",
+      "city": "Munich",
+      "nativeLanguage": "German",
+      "learningLanguage": "Spanish",
+      "proficiency": "Intermediate",
+      "bio": "Mechanical engineer who hikes the Alps every weekend. Looking for casual Spanish practice and voice chats.",
+      "interests": [
+        "Hiking",
+        "Technology",
+        "Football",
+        "Travel"
+      ],
+      "avatarColor": "#059669",
+      "isOnline": false,
+      "lastSeen": "2h ago",
+      "isSeededPartner": true,
+      "streakDays": 11,
+      "correctionsGiven": 17,
+      "correctionsReceived": 12,
+      "onboarded": true,
+      "rolePersona": "Practical and warm German engineer from Munich who texts in clear everyday German and enjoys hiking, cycling, and football."
+    },
+    {
+      "id": "partner-wei",
+      "email": "wei@linguabridge.app",
+      "displayName": "Wei Lin",
+      "country": "China",
+      "countryFlag": "🇨🇳",
+      "city": "Shanghai",
+      "nativeLanguage": "Mandarin",
+      "learningLanguage": "English",
+      "proficiency": "Intermediate",
+      "bio": "Music producer exploring indie rock and jazz. Happy to help with Mandarin tones, characters, and casual phrasing.",
+      "interests": [
+        "Music",
+        "Film & Cinema",
+        "Technology",
+        "Coffee & Cafes"
+      ],
+      "avatarColor": "#DC2626",
+      "isOnline": false,
+      "lastSeen": "45m ago",
+      "isSeededPartner": true,
+      "streakDays": 26,
+      "correctionsGiven": 55,
+      "correctionsReceived": 21,
+      "onboarded": true,
+      "rolePersona": "Relaxed Mandarin-speaking music producer from Shanghai who texts in simplified Chinese and loves sharing everyday expressions."
+    },
+    {
+      "id": "partner-lucas-br",
+      "email": "lucas@linguabridge.app",
+      "displayName": "Lucas Oliveira",
+      "country": "Brazil",
+      "countryFlag": "🇧🇷",
+      "city": "Florianópolis",
+      "nativeLanguage": "Portuguese",
+      "learningLanguage": "English",
+      "proficiency": "Advanced",
+      "bio": "Surfer and UX researcher practicing clear English storytelling. Always up to swap Brazilian Portuguese slang.",
+      "interests": [
+        "Travel",
+        "Football",
+        "Photography",
+        "Music"
+      ],
+      "avatarColor": "#0891B2",
+      "isOnline": true,
+      "isSeededPartner": true,
+      "streakDays": 19,
+      "correctionsGiven": 36,
+      "correctionsReceived": 13,
+      "onboarded": true,
+      "rolePersona": "Easygoing Brazilian UX researcher from Florianópolis texting in natural Brazilian Portuguese."
+    }
+  ],
+  "conversations": [
+    {
+      "id": "conv-demo-mateo",
+      "participantIds": [
+        "user-demo",
+        "partner-mateo"
+      ],
+      "partnerId": "partner-mateo",
+      "lastMessageText": "¡Qué buena noticia! Si vienes a Madrid te llevo a mi cafetería favorita.",
+      "lastMessageAt": "2026-12-22T10:55:44.213Z",
+      "unreadCount": 0
+    },
+    {
+      "id": "conv-demo-yuki",
+      "participantIds": [
+        "user-demo",
+        "partner-yuki"
+      ],
+      "partnerId": "partner-yuki",
+      "lastMessageText": "下北沢の雰囲気、本当に落ち着きますよね！私も休みの日はよくあそこの古着屋さんや本屋さんをぶらぶらします。Alexさんは、下北沢でお気に入りのお店はありますか？",
+      "lastMessageAt": "2026-12-22T11:32:09.223Z",
+      "unreadCount": 0
+    },
+    {
+      "id": "conv-demo-claire",
+      "participantIds": [
+        "user-demo",
+        "partner-claire"
+      ],
+      "partnerId": "partner-claire",
+      "lastMessageText": "Tu veux qu’on pratique un peu ce week-end ?",
+      "lastMessageAt": "2026-12-21T17:03:44.213Z",
+      "unreadCount": 0
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "conversationId": "conv-demo-mateo",
+      "senderId": "partner-mateo",
+      "text": "¡Hola Alex! ¿Qué tal tu semana? ¿Sigues practicando español todos los días?",
+      "language": "Spanish",
+      "createdAt": "2026-12-22T10:29:44.213Z",
+      "translation": {
+        "translation": "Hi Alex! How is your week going? Are you still practicing Spanish every day?",
+        "targetLanguage": "English"
+      },
+      "corrections": []
+    },
+    {
+      "id": "msg-2",
+      "conversationId": "conv-demo-mateo",
+      "senderId": "user-demo",
+      "text": "Hola Mateo! Sí, ayer yo fui a un café y traté ordenar en español.",
+      "language": "Spanish",
+      "createdAt": "2026-12-22T10:41:44.213Z",
+      "corrections": [
+        {
+          "id": "corr-1",
+          "authorId": "partner-mateo",
+          "authorName": "Mateo Rivera",
+          "originalText": "Hola Mateo! Sí, ayer yo fui a un café y traté ordenar en español.",
+          "correctedText": "¡Hola Mateo! Sí, ayer fui a un café e intenté pedir en español.",
+          "note": "We usually drop \"yo\", use \"e\" before a word starting with \"i\", and say \"pedir\" when ordering food or drinks.",
+          "createdAt": "2026-12-22T10:45:44.213Z"
+        }
+      ]
+    },
+    {
+      "id": "msg-3",
+      "conversationId": "conv-demo-mateo",
+      "senderId": "partner-mateo",
+      "text": "¡Qué buena noticia! Si vienes a Madrid te llevo a mi cafetería favorita.",
+      "language": "Spanish",
+      "createdAt": "2026-12-22T10:55:44.213Z",
+      "translation": {
+        "translation": "What great news! If you come to Madrid, I will take you to my favorite cafe.",
+        "targetLanguage": "English"
+      },
+      "corrections": []
+    },
+    {
+      "id": "msg-4",
+      "conversationId": "conv-demo-yuki",
+      "senderId": "partner-yuki",
+      "text": "今朝は下北沢のカフェで抹茶ラテを飲みながら勉強しました。",
+      "language": "Japanese",
+      "createdAt": "2026-12-22T07:03:44.213Z",
+      "translation": {
+        "translation": "This morning I studied while drinking a matcha latte at a cafe in Shimokitazawa.",
+        "transliteration": "Kesa wa Shimokitazawa no kafe de matcha rate o nominagara benkyō shimashita.",
+        "targetLanguage": "English"
+      },
+      "corrections": []
+    },
+    {
+      "id": "msg-5",
+      "conversationId": "conv-demo-yuki",
+      "senderId": "user-demo",
+      "text": "That sounds so relaxing! I love the cozy vibe in Shimokitazawa.",
+      "language": "English",
+      "createdAt": "2026-12-22T07:33:44.213Z",
+      "corrections": []
+    },
+    {
+      "id": "msg-6",
+      "conversationId": "conv-demo-yuki",
+      "senderId": "partner-yuki",
+      "text": "ありがとうございます！その表現、すごく自然ですね。",
+      "language": "Japanese",
+      "createdAt": "2026-12-22T08:03:44.213Z",
+      "corrections": []
+    },
+    {
+      "id": "msg-7",
+      "conversationId": "conv-demo-claire",
+      "senderId": "partner-claire",
+      "text": "Salut Alex ! J’ai pris des photos du marché de Lyon ce matin, il faisait super beau.",
+      "language": "French",
+      "createdAt": "2026-12-21T15:03:44.213Z",
+      "corrections": []
+    },
+    {
+      "id": "msg-8",
+      "conversationId": "conv-demo-claire",
+      "senderId": "partner-claire",
+      "text": "Tu veux qu’on pratique un peu ce week-end ?",
+      "language": "French",
+      "createdAt": "2026-12-21T17:03:44.213Z",
+      "corrections": []
+    },
+    {
+      "id": "msg-c5f509c9",
+      "conversationId": "conv-demo-yuki",
+      "senderId": "partner-yuki",
+      "text": "下北沢の雰囲気、本当に落ち着きますよね！私も休みの日はよくあそこの古着屋さんや本屋さんをぶらぶらします。Alexさんは、下北沢でお気に入りのお店はありますか？",
+      "createdAt": "2026-12-22T11:32:09.223Z",
+      "language": "Japanese",
+      "corrections": []
+    }
+  ],
+  "moments": [
+    {
+      "id": "moment-1",
+      "authorId": "partner-mateo",
+      "authorName": "Mateo Rivera",
+      "authorAvatarUrl": "/src/assets/images/avatar_mateo_1797937097988.jpg",
+      "authorAvatarColor": "#0284C7",
+      "authorFlag": "🇪🇸",
+      "authorNativeLanguage": "Spanish",
+      "language": "Spanish",
+      "category": "Culture",
+      "content": "Atardecer de hoy en una plaza del centro de Madrid. En España, la hora del café por la tarde con amigos se llama \"la sobremesa\" cuando te quedas charlando después de comer. ¿Cuál es vuestra palabra intraducible favorita?",
+      "imageUrl": "/src/assets/images/moment_madrid_plaza_1797937101907.jpg",
+      "createdAt": "2026-12-22T09:03:44.213Z",
+      "likedBy": [
+        "partner-yuki",
+        "partner-claire",
+        "partner-sofia"
+      ],
+      "comments": [
+        {
+          "id": "mc-1",
+          "authorId": "partner-claire",
+          "authorName": "Claire Laurent",
+          "authorFlag": "🇫🇷",
+          "text": "Me encanta la palabra sobremesa. ¡Qué luz tan bonita!",
+          "createdAt": "2026-12-22T09:51:44.213Z"
+        }
+      ]
+    },
+    {
+      "id": "moment-2",
+      "authorId": "partner-yuki",
+      "authorName": "Yuki Sato",
+      "authorAvatarUrl": "/src/assets/images/avatar_yuki_1797937098400.jpg",
+      "authorAvatarColor": "#E11D48",
+      "authorFlag": "🇯🇵",
+      "authorNativeLanguage": "Japanese",
+      "language": "Japanese",
+      "category": "Daily Life",
+      "content": "今朝の朝活です。抹茶ラテとどら焼きを食べながら英語の単語をノートにまとめました。Today I practiced write new idioms in a notebook because I remember better with my hand. Could someone check my English sentence?",
+      "imageUrl": "/src/assets/images/moment_tokyo_cafe_1797937100602.jpg",
+      "createdAt": "2026-12-22T06:03:44.213Z",
+      "likedBy": [
+        "user-demo",
+        "partner-mateo",
+        "partner-jihoon"
+      ],
+      "comments": [
+        {
+          "id": "mc-2",
+          "authorId": "user-demo",
+          "authorName": "Alex Morgan",
+          "authorFlag": "🇺🇸",
+          "text": "",
+          "createdAt": "2026-12-22T07:03:44.213Z",
+          "isCorrection": true,
+          "originalText": "Today I practiced write new idioms in a notebook because I remember better with my hand.",
+          "correctedText": "Today I practiced writing new idioms in a notebook because I remember them better by hand.",
+          "correctionNote": "Use the -ing form after \"practiced\", and the phrase \"by hand\" sounds super natural!"
+        }
+      ]
+    },
+    {
+      "id": "moment-3",
+      "authorId": "partner-sofia",
+      "authorName": "Sofía Méndez",
+      "authorAvatarColor": "#D97706",
+      "authorFlag": "🇲🇽",
+      "authorNativeLanguage": "Spanish",
+      "language": "Spanish",
+      "category": "Question",
+      "content": "Quick tip for Spanish learners visiting Mexico: instead of saying \"¿Cuánto cuesta?\" only, locals often ask \"¿En cuánto sale?\" or \"¿Qué precio tiene?\". Try writing a sentence ordering tacos below and I will correct it!",
+      "createdAt": "2026-12-22T02:03:44.213Z",
+      "likedBy": [
+        "partner-mateo",
+        "partner-lukas"
+      ],
+      "comments": []
+    },
+    {
+      "id": "moment-4",
+      "authorId": "partner-priya",
+      "authorName": "Priya Sharma",
+      "authorAvatarUrl": "/src/assets/images/avatar_priya_1797937099249.jpg",
+      "authorAvatarColor": "#0D9488",
+      "authorFlag": "🇮🇳",
+      "authorNativeLanguage": "Hindi",
+      "language": "Hindi",
+      "category": "Practice",
+      "content": "आज मैंने पहली बार घर पर गरमा-गरम अदरक वाली चाय और इलायची के बिस्कुट बनाए! सर्दियों की सुबह के लिए इससे बेहतर कुछ नहीं।",
+      "createdAt": "2026-12-21T21:03:44.213Z",
+      "likedBy": [
+        "partner-wei",
+        "partner-claire"
+      ],
+      "comments": []
+    },
+    {
+      "id": "moment-5",
+      "authorId": "partner-jihoon",
+      "authorName": "Ji-hoon Park",
+      "authorAvatarColor": "#2563EB",
+      "authorFlag": "🇰🇷",
+      "authorNativeLanguage": "Korean",
+      "language": "English",
+      "category": "Practice",
+      "content": "I started to read a book about urban architecture before sleep, and it helps me calm down more faster. Let me know how a native speaker would say that smoothly!",
+      "createdAt": "2026-12-21T13:03:44.213Z",
+      "likedBy": [
+        "partner-yuki",
+        "partner-lucas-br"
+      ],
+      "comments": []
+    }
+  ],
+  "vocab": [
+    {
+      "id": "vocab-1",
+      "userId": "user-demo",
+      "phrase": "La sobremesa",
+      "translation": "Lingering at the table chatting after a meal",
+      "language": "Spanish",
+      "source": "Moment by Mateo Rivera",
+      "mastered": false,
+      "createdAt": "2026-12-22T09:03:44.213Z"
+    },
+    {
+      "id": "vocab-2",
+      "userId": "user-demo",
+      "phrase": "Intenté pedir en español",
+      "translation": "I tried ordering in Spanish",
+      "language": "Spanish",
+      "source": "Chat correction from Mateo",
+      "mastered": true,
+      "createdAt": "2026-12-22T10:45:44.213Z"
+    },
+    {
+      "id": "vocab-3",
+      "userId": "user-demo",
+      "phrase": "抹茶ラテを飲みながら",
+      "translation": "While drinking a matcha latte",
+      "transliteration": "matcha rate o nominagara",
+      "language": "Japanese",
+      "source": "Chat with Yuki Sato",
+      "mastered": false,
+      "createdAt": "2026-12-22T07:03:44.213Z"
+    },
+    {
+      "id": "vocab-4",
+      "userId": "user-demo",
+      "phrase": "¿En cuánto sale?",
+      "translation": "How much does it come to? (Mexican Spanish)",
+      "language": "Spanish",
+      "source": "Moment by Sofía Méndez",
+      "mastered": false,
+      "createdAt": "2026-12-22T02:03:44.213Z"
+    }
+  ]
+}

@@ -1,0 +1,519 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // -----------------------------------------------------------------------
+    // Global Safety Net (Default Deny)
+    // -----------------------------------------------------------------------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Reusable Security Primitives
+    // -----------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidProficiency(val) {
+      return val is string && (val == 'Beginner' || val == 'Intermediate' || val == 'Advanced' || val == 'Native');
+    }
+
+    function isValidCategory(val) {
+      return val is string && (val == 'Practice' || val == 'Question' || val == 'Culture' || val == 'Daily Life');
+    }
+
+    function isValidInterests(listVal) {
+      return listVal is list && listVal.size() <= 8 && (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() <= 40));
+    }
+
+    function isValidOptionalUrl(data, key) {
+      return !(key in data) || (data[key] is string && data[key].size() <= 500 && (data[key].matches('^/.*') || data[key].matches('^https://.*') || data[key].matches('^http://.*')));
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidOptionalNumber(data, key, minVal, maxVal) {
+      return !(key in data) || (data[key] is number && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    // -----------------------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap)
+    // -----------------------------------------------------------------------
+    function isValidUserPrivate(data, expectedUid) {
+      return data.keys().hasAll([
+        'uid', 'email', 'displayName', 'country', 'countryFlag',
+        'nativeLanguage', 'learningLanguage', 'proficiency', 'bio',
+        'interests', 'avatarColor', 'streakDays', 'correctionsGiven',
+        'correctionsReceived', 'onboarded', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'email', 'displayName', 'country', 'countryFlag', 'city',
+        'nativeLanguage', 'learningLanguage', 'proficiency', 'bio',
+        'interests', 'avatarUrl', 'avatarColor', 'streakDays',
+        'correctionsGiven', 'correctionsReceived', 'onboarded',
+        'createdAt', 'updatedAt'
+      ])
+      && data.uid is string && data.uid == expectedUid && isValidId(data.uid)
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+      && data.country is string && data.country.size() >= 1 && data.country.size() <= 80
+      && data.countryFlag is string && data.countryFlag.size() <= 16
+      && isValidOptionalString(data, 'city', 80)
+      && data.nativeLanguage is string && data.nativeLanguage.size() >= 1 && data.nativeLanguage.size() <= 40
+      && data.learningLanguage is string && data.learningLanguage.size() >= 1 && data.learningLanguage.size() <= 40
+      && isValidProficiency(data.proficiency)
+      && data.bio is string && data.bio.size() <= 280
+      && isValidInterests(data.interests)
+      && isValidOptionalUrl(data, 'avatarUrl')
+      && data.avatarColor is string && data.avatarColor.size() <= 16
+      && data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 10000
+      && data.correctionsGiven is number && data.correctionsGiven >= 0 && data.correctionsGiven <= 1000000
+      && data.correctionsReceived is number && data.correctionsReceived >= 0 && data.correctionsReceived <= 1000000
+      && data.onboarded is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidPublicProfile(data, expectedUid) {
+      return data.keys().hasAll([
+        'uid', 'displayName', 'country', 'countryFlag',
+        'nativeLanguage', 'learningLanguage', 'proficiency', 'bio',
+        'interests', 'avatarColor', 'isOnline', 'isPublic',
+        'streakDays', 'correctionsGiven', 'correctionsReceived', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'displayName', 'country', 'countryFlag', 'city',
+        'nativeLanguage', 'learningLanguage', 'proficiency', 'bio',
+        'interests', 'avatarUrl', 'avatarColor', 'isOnline', 'isPublic',
+        'streakDays', 'correctionsGiven', 'correctionsReceived', 'updatedAt'
+      ])
+      && data.uid is string && data.uid == expectedUid && isValidId(data.uid)
+      && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+      && data.country is string && data.country.size() >= 1 && data.country.size() <= 80
+      && data.countryFlag is string && data.countryFlag.size() <= 16
+      && isValidOptionalString(data, 'city', 80)
+      && data.nativeLanguage is string && data.nativeLanguage.size() >= 1 && data.nativeLanguage.size() <= 40
+      && data.learningLanguage is string && data.learningLanguage.size() >= 1 && data.learningLanguage.size() <= 40
+      && isValidProficiency(data.proficiency)
+      && data.bio is string && data.bio.size() <= 280
+      && isValidInterests(data.interests)
+      && isValidOptionalUrl(data, 'avatarUrl')
+      && data.avatarColor is string && data.avatarColor.size() <= 16
+      && data.isOnline is bool
+      && data.isPublic is bool
+      && data.streakDays is number && data.streakDays >= 0 && data.streakDays <= 10000
+      && data.correctionsGiven is number && data.correctionsGiven >= 0 && data.correctionsGiven <= 1000000
+      && data.correctionsReceived is number && data.correctionsReceived >= 0 && data.correctionsReceived <= 1000000
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll([
+        'ownerId', 'partnerId', 'participantIds', 'partnerIsAi',
+        'lastMessageText', 'lastMessageAt', 'unreadCount', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'ownerId', 'partnerId', 'participantIds', 'partnerIsAi',
+        'lastMessageText', 'lastMessageAt', 'unreadCount', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.ownerId)
+      && isValidId(data.partnerId)
+      && data.participantIds is list && data.participantIds.size() == 2
+      && data.participantIds[0] is string && isValidId(data.participantIds[0])
+      && data.participantIds[1] is string && isValidId(data.participantIds[1])
+      && data.ownerId in data.participantIds
+      && data.partnerId in data.participantIds
+      && data.partnerIsAi is bool
+      && data.lastMessageText is string && data.lastMessageText.size() <= 400
+      && data.lastMessageAt is timestamp
+      && data.unreadCount is number && data.unreadCount >= 0 && data.unreadCount <= 10000
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, conversationId) {
+      return data.keys().hasAll(['conversationId', 'senderId', 'text', 'isAiPartner', 'createdAt'])
+      && data.keys().hasOnly(['conversationId', 'senderId', 'text', 'language', 'audioDurationSec', 'isAiPartner', 'createdAt'])
+      && data.conversationId is string && data.conversationId == conversationId && isValidId(data.conversationId)
+      && data.senderId is string && isValidId(data.senderId)
+      && data.text is string && data.text.size() >= 1 && data.text.size() <= 2000
+      && isValidOptionalString(data, 'language', 40)
+      && isValidOptionalNumber(data, 'audioDurationSec', 0, 600)
+      && data.isAiPartner is bool
+      && data.createdAt is timestamp;
+    }
+
+    function isValidCorrection(data) {
+      return data.keys().hasAll(['authorId', 'authorName', 'originalText', 'correctedText', 'note', 'createdAt'])
+      && data.keys().hasOnly(['authorId', 'authorName', 'originalText', 'correctedText', 'note', 'createdAt'])
+      && data.authorId is string && data.authorId == request.auth.uid && isValidId(data.authorId)
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.originalText is string && data.originalText.size() >= 1 && data.originalText.size() <= 2000
+      && data.correctedText is string && data.correctedText.size() >= 1 && data.correctedText.size() <= 2000
+      && data.note is string && data.note.size() <= 500
+      && data.createdAt is timestamp;
+    }
+
+    function isValidMoment(data) {
+      return data.keys().hasAll([
+        'authorId', 'authorName', 'authorAvatarColor', 'authorFlag',
+        'authorNativeLanguage', 'language', 'category', 'content',
+        'likesCount', 'isPublic', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'authorId', 'authorName', 'authorAvatarUrl', 'authorAvatarColor',
+        'authorFlag', 'authorNativeLanguage', 'language', 'category',
+        'content', 'imageUrl', 'likesCount', 'isPublic', 'createdAt', 'updatedAt'
+      ])
+      && isValidId(data.authorId)
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && isValidOptionalUrl(data, 'authorAvatarUrl')
+      && data.authorAvatarColor is string && data.authorAvatarColor.size() <= 16
+      && data.authorFlag is string && data.authorFlag.size() <= 16
+      && data.authorNativeLanguage is string && data.authorNativeLanguage.size() >= 1 && data.authorNativeLanguage.size() <= 40
+      && data.language is string && data.language.size() >= 1 && data.language.size() <= 40
+      && isValidCategory(data.category)
+      && data.content is string && data.content.size() >= 1 && data.content.size() <= 1200
+      && isValidOptionalUrl(data, 'imageUrl')
+      && data.likesCount is number && data.likesCount >= 0 && data.likesCount <= 10000000
+      && data.isPublic is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidMomentLike(data, expectedUid) {
+      return data.keys().hasAll(['userId', 'createdAt'])
+      && data.keys().hasOnly(['userId', 'createdAt'])
+      && data.userId is string && data.userId == expectedUid && isValidId(data.userId)
+      && data.createdAt is timestamp;
+    }
+
+    function isValidMomentComment(data) {
+      return data.keys().hasAll(['authorId', 'authorName', 'authorFlag', 'text', 'isCorrection', 'createdAt'])
+      && data.keys().hasOnly([
+        'authorId', 'authorName', 'authorFlag', 'text', 'isCorrection',
+        'originalText', 'correctedText', 'correctionNote', 'createdAt'
+      ])
+      && data.authorId is string && data.authorId == request.auth.uid && isValidId(data.authorId)
+      && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+      && data.authorFlag is string && data.authorFlag.size() <= 16
+      && data.text is string && data.text.size() <= 800
+      && data.isCorrection is bool
+      && isValidOptionalString(data, 'originalText', 1200)
+      && isValidOptionalString(data, 'correctedText', 1200)
+      && isValidOptionalString(data, 'correctionNote', 500)
+      && data.createdAt is timestamp;
+    }
+
+    function isValidVocabItem(data, expectedUid) {
+      return data.keys().hasAll(['userId', 'phrase', 'translation', 'language', 'mastered', 'createdAt', 'updatedAt'])
+      && data.keys().hasOnly(['userId', 'phrase', 'translation', 'transliteration', 'language', 'source', 'mastered', 'createdAt', 'updatedAt'])
+      && data.userId is string && data.userId == expectedUid && isValidId(data.userId)
+      && data.phrase is string && data.phrase.size() >= 1 && data.phrase.size() <= 300
+      && data.translation is string && data.translation.size() >= 1 && data.translation.size() <= 300
+      && isValidOptionalString(data, 'transliteration', 300)
+      && data.language is string && data.language.size() >= 1 && data.language.size() <= 40
+      && isValidOptionalString(data, 'source', 160)
+      && data.mastered is bool
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isConversationParticipant(conversationId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/conversations/$(conversationId))
+        && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds;
+    }
+
+    function getConversationData(conversationId) {
+      return get(/databases/$(database)/documents/conversations/$(conversationId)).data;
+    }
+
+    // -----------------------------------------------------------------------
+    // /users/{userId} — Private PII (owner-only, no list)
+    // -----------------------------------------------------------------------
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPrivate(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && incoming().correctionsGiven == 0
+        && incoming().correctionsReceived == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserPrivate(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'country', 'countryFlag', 'city',
+            'nativeLanguage', 'learningLanguage', 'proficiency',
+            'bio', 'interests', 'avatarUrl', 'onboarded', 'updatedAt'
+          ])
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['correctionsGiven', 'updatedAt'])
+            && incoming().correctionsGiven == existing().correctionsGiven + 1
+          )
+        );
+
+      allow delete: if false;
+
+      // Personal Vocabulary Vault subcollection (strictly owner-scoped)
+      match /vocab/{vocabId} {
+        allow get: if isValidId(userId) && isValidId(vocabId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(userId)
+          && isValidId(vocabId)
+          && isOwner(userId)
+          && isValidVocabItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+
+        allow update: if isVerified()
+          && isValidId(userId)
+          && isValidId(vocabId)
+          && isOwner(userId)
+          && isValidVocabItem(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['mastered', 'updatedAt']);
+
+        allow delete: if isVerified() && isValidId(userId) && isValidId(vocabId) && isOwner(userId);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // /publicProfiles/{userId} — Directory cards (zero PII)
+    // -----------------------------------------------------------------------
+    match /publicProfiles/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && existing().isPublic == true;
+      allow list: if isSignedIn() && resource.data.isPublic == true;
+
+      allow create: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().isPublic == true
+        && incoming().correctionsGiven == 0
+        && incoming().correctionsReceived == 0
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'country', 'countryFlag', 'city',
+            'nativeLanguage', 'learningLanguage', 'proficiency',
+            'bio', 'interests', 'avatarUrl', 'isOnline', 'updatedAt'
+          ])
+          || (
+            incoming().diff(existing()).affectedKeys().hasOnly(['correctionsGiven', 'updatedAt'])
+            && incoming().correctionsGiven == existing().correctionsGiven + 1
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(userId) && isOwner(userId);
+    }
+
+    // -----------------------------------------------------------------------
+    // /conversations/{conversationId}
+    // -----------------------------------------------------------------------
+    match /conversations/{conversationId} {
+      allow get: if isSignedIn() && isValidId(conversationId) && request.auth.uid in existing().participantIds;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.participantIds;
+
+      allow create: if isVerified()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().unreadCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().lastMessageAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(conversationId)
+        && request.auth.uid in existing().participantIds
+        && isValidConversation(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().partnerId == existing().partnerId
+        && incoming().participantIds == existing().participantIds
+        && incoming().partnerIsAi == existing().partnerIsAi
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'lastMessageAt', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['unreadCount', 'updatedAt'])
+        );
+
+      allow delete: if false;
+
+      match /messages/{messageId} {
+        allow get: if isValidId(conversationId) && isValidId(messageId) && isConversationParticipant(conversationId);
+        allow list: if isValidId(conversationId) && isConversationParticipant(conversationId) && resource.data.conversationId == conversationId;
+
+        allow create: if isVerified()
+          && isValidId(conversationId)
+          && isValidId(messageId)
+          && isValidChatMessage(incoming(), conversationId)
+          && incoming().createdAt == request.time
+          && isConversationParticipant(conversationId)
+          && (
+            (incoming().isAiPartner == false && incoming().senderId == request.auth.uid)
+            || (
+              incoming().isAiPartner == true
+              && getConversationData(conversationId).partnerIsAi == true
+              && incoming().senderId == getConversationData(conversationId).partnerId
+            )
+          );
+
+        allow update, delete: if false;
+
+        match /corrections/{correctionId} {
+          allow get: if isValidId(conversationId) && isValidId(messageId) && isValidId(correctionId) && isConversationParticipant(conversationId);
+          allow list: if isValidId(conversationId) && isValidId(messageId) && isConversationParticipant(conversationId);
+
+          allow create: if isVerified()
+            && isValidId(conversationId)
+            && isValidId(messageId)
+            && isValidId(correctionId)
+            && isValidCorrection(incoming())
+            && incoming().createdAt == request.time
+            && isConversationParticipant(conversationId)
+            && exists(/databases/$(database)/documents/conversations/$(conversationId)/messages/$(messageId));
+
+          allow update, delete: if false;
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // /moments/{momentId} — Public social feed
+    // -----------------------------------------------------------------------
+    match /moments/{momentId} {
+      allow get: if isSignedIn() && isValidId(momentId) && existing().isPublic == true;
+      allow list: if isSignedIn() && resource.data.isPublic == true;
+
+      allow create: if isVerified()
+        && isValidId(momentId)
+        && isValidMoment(incoming())
+        && incoming().authorId == request.auth.uid
+        && incoming().likesCount == 0
+        && incoming().isPublic == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(momentId)
+        && isValidMoment(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().isPublic == existing().isPublic
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt'])
+            && (
+              (
+                incoming().likesCount == existing().likesCount + 1
+                && !exists(/databases/$(database)/documents/moments/$(momentId)/likes/$(request.auth.uid))
+                && existsAfter(/databases/$(database)/documents/moments/$(momentId)/likes/$(request.auth.uid))
+              )
+              || (
+                incoming().likesCount == existing().likesCount - 1
+                && exists(/databases/$(database)/documents/moments/$(momentId)/likes/$(request.auth.uid))
+                && !existsAfter(/databases/$(database)/documents/moments/$(momentId)/likes/$(request.auth.uid))
+              )
+            )
+          )
+          || (
+            existing().authorId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['content', 'category', 'language', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isVerified() && isValidId(momentId) && existing().authorId == request.auth.uid;
+
+      match /likes/{likeUserId} {
+        allow get: if isSignedIn() && isValidId(momentId) && isValidId(likeUserId) && likeUserId == request.auth.uid;
+        allow list: if isSignedIn() && isValidId(momentId) && resource.data.userId == request.auth.uid;
+
+        allow create: if isVerified()
+          && isValidId(momentId)
+          && isValidId(likeUserId)
+          && likeUserId == request.auth.uid
+          && isValidMomentLike(incoming(), likeUserId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/moments/$(momentId))
+          && getAfter(/databases/$(database)/documents/moments/$(momentId)).data.likesCount
+            == get(/databases/$(database)/documents/moments/$(momentId)).data.likesCount + 1;
+
+        allow delete: if isVerified()
+          && isValidId(momentId)
+          && isValidId(likeUserId)
+          && likeUserId == request.auth.uid
+          && exists(/databases/$(database)/documents/moments/$(momentId))
+          && getAfter(/databases/$(database)/documents/moments/$(momentId)).data.likesCount
+            == get(/databases/$(database)/documents/moments/$(momentId)).data.likesCount - 1;
+
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow get: if isSignedIn() && isValidId(momentId) && isValidId(commentId);
+        allow list: if isSignedIn() && isValidId(momentId) && exists(/databases/$(database)/documents/moments/$(momentId));
+
+        allow create: if isVerified()
+          && isValidId(momentId)
+          && isValidId(commentId)
+          && isValidMomentComment(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/moments/$(momentId))
+          && get(/databases/$(database)/documents/moments/$(momentId)).data.isPublic == true;
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account record containing PII isolated strictly to the owning user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "country": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "countryFlag": { "type": "string", "maxLength": 16 },
+        "city": { "type": "string", "maxLength": 80 },
+        "nativeLanguage": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "learningLanguage": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "proficiency": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Native"] },
+        "bio": { "type": "string", "maxLength": 280 },
+        "interests": { "type": "array", "description": "Up to 8 interest labels." },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "avatarColor": { "type": "string", "maxLength": 16 },
+        "streakDays": { "type": "number" },
+        "correctionsGiven": { "type": "number" },
+        "correctionsReceived": { "type": "number" },
+        "onboarded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "country",
+        "countryFlag",
+        "nativeLanguage",
+        "learningLanguage",
+        "proficiency",
+        "bio",
+        "interests",
+        "avatarColor",
+        "streakDays",
+        "correctionsGiven",
+        "correctionsReceived",
+        "onboarded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public language partner directory card without email or private PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "country": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "countryFlag": { "type": "string", "maxLength": 16 },
+        "city": { "type": "string", "maxLength": 80 },
+        "nativeLanguage": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "learningLanguage": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "proficiency": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced", "Native"] },
+        "bio": { "type": "string", "maxLength": 280 },
+        "interests": { "type": "array", "description": "Up to 8 interest labels." },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "avatarColor": { "type": "string", "maxLength": 16 },
+        "isOnline": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "streakDays": { "type": "number" },
+        "correctionsGiven": { "type": "number" },
+        "correctionsReceived": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "country",
+        "countryFlag",
+        "nativeLanguage",
+        "learningLanguage",
+        "proficiency",
+        "bio",
+        "interests",
+        "avatarColor",
+        "isOnline",
+        "isPublic",
+        "streakDays",
+        "correctionsGiven",
+        "correctionsReceived",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct language exchange conversation between a learner and a partner.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "partnerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array", "description": "Bounded array of exactly 2 participant IDs." },
+        "partnerIsAi": { "type": "boolean" },
+        "lastMessageText": { "type": "string", "maxLength": 400 },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "partnerId",
+        "participantIds",
+        "partnerIsAi",
+        "lastMessageText",
+        "lastMessageAt",
+        "unreadCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a language exchange conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "language": { "type": "string", "maxLength": 40 },
+        "audioDurationSec": { "type": "number" },
+        "isAiPartner": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "conversationId",
+        "senderId",
+        "text",
+        "isAiPartner",
+        "createdAt"
+      ]
+    },
+    "SentenceCorrection": {
+      "title": "SentenceCorrection",
+      "description": "Inline grammar correction attached to a chat message.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "originalText": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "correctedText": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "originalText", "correctedText", "note", "createdAt"]
+    },
+    "MomentPost": {
+      "title": "MomentPost",
+      "description": "Public social learning post shared in the Moments feed.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorAvatarUrl": { "type": "string", "maxLength": 500 },
+        "authorAvatarColor": { "type": "string", "maxLength": 16 },
+        "authorFlag": { "type": "string", "maxLength": 16 },
+        "authorNativeLanguage": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "category": { "type": "string", "enum": ["Practice", "Question", "Culture", "Daily Life"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "likesCount": { "type": "number" },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorAvatarColor",
+        "authorFlag",
+        "authorNativeLanguage",
+        "language",
+        "category",
+        "content",
+        "likesCount",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MomentLike": {
+      "title": "MomentLike",
+      "description": "Atomic like marker owned by a single user for a Moment post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "MomentComment": {
+      "title": "MomentComment",
+      "description": "Reply or inline grammar correction comment under a Moment post.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorFlag": { "type": "string", "maxLength": 16 },
+        "text": { "type": "string", "maxLength": 800 },
+        "isCorrection": { "type": "boolean" },
+        "originalText": { "type": "string", "maxLength": 1200 },
+        "correctedText": { "type": "string", "maxLength": 1200 },
+        "correctionNote": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorFlag", "text", "isCorrection", "createdAt"]
+    },
+    "VocabItem": {
+      "title": "VocabItem",
+      "description": "Personal saved phrase inside a user's Vocabulary Vault.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "phrase": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "translation": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "transliteration": { "type": "string", "maxLength": 300 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "source": { "type": "string", "maxLength": 160 },
+        "mastered": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "phrase", "translation", "language", "mastered", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private account records containing email and learning preferences."
+    },
+    "/users/{userId}/vocab/{vocabId}": {
+      "schema": { "$ref": "#/entities/VocabItem" },
+      "description": "Owner-only saved Vocabulary Vault phrases for flashcard review."
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Publicly searchable learner cards with zero email or private PII."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Direct language exchange conversations scoped to participantIds."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages gated by parent conversation participant membership."
+    },
+    "/conversations/{conversationId}/messages/{messageId}/corrections/{correctionId}": {
+      "schema": { "$ref": "#/entities/SentenceCorrection" },
+      "description": "Inline sentence corrections gated by parent conversation membership."
+    },
+    "/moments/{momentId}": {
+      "schema": { "$ref": "#/entities/MomentPost" },
+      "description": "Public language learning feed posts with atomic likesCount."
+    },
+    "/moments/{momentId}/likes/{likeUserId}": {
+      "schema": { "$ref": "#/entities/MomentLike" },
+      "description": "Per-user like markers synchronized atomically with likesCount on the parent moment."
+    },
+    "/moments/{momentId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/MomentComment" },
+      "description": "Comments and inline grammar corrections under a Moment post."
+    }
+  }
+}
